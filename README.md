@@ -21,7 +21,7 @@ ADL_Script è la versione di [AlbertoTrento](https://github.com/AlbertoTrento) d
 - Installazione nella cartella esatta `/usr/data/helper-script`.
 - Fluidd per la scheda CFS e la sua finestra di diagnostica; queste due interfacce non sono disponibili in Mainsail.
 
-Il controllo iniziale riconosce la famiglia K1, ma questo non certifica tutte le combinazioni di K1, K1 Max e firmware: le personalizzazioni CFS descritte qui sono rivolte alla K1C. L'autore consiglia una configurazione pulita; prima di utilizzare lo script, rimuovere le installazioni di Moonraker, Fluidd o Mainsail gestite da altri script.
+Il controllo iniziale riconosce la famiglia K1, ma questo non certifica tutte le combinazioni di K1, K1 Max e firmware: le personalizzazioni CFS descritte qui sono rivolte alla K1C. All'apertura lo script controlla il firmware: se non trova il firmware CFS (2.x, con `box.cfg`) avvisa e chiede se continuare. L'autore consiglia una configurazione pulita; prima di utilizzare lo script, rimuovere le installazioni di Moonraker, Fluidd o Mainsail gestite da altri script.
 
 ## Installazione
 
@@ -111,7 +111,7 @@ In `box.cfg`, il caricamento iniziale `Tn_extrude` è **200 mm**, mentre i param
 
 ### Gestire le bobine da Fluidd
 
-Installare il pannello con `[Customize & PowerScreen] → 7`, poi ricaricare Fluidd. La scheda mostra quattro slot, materiale, colore, slot caricato e i dati di quantità residua, umidità e temperatura forniti dal CFS. Si può spostare in una scheda flottante; posizione e stato sono conservati nel browser. Un aggiornamento di Fluidd sostituisce tutta la sua cartella e porta via pannello CFS e logo ADL: se erano installati, la stampante li rimette da sola a ogni accensione e lo script a ogni apertura.
+Installare il pannello con `[Customize & PowerScreen] → 7`, poi ricaricare Fluidd. La scheda mostra quattro slot, materiale, colore, slot caricato e i dati di quantità residua, umidità e temperatura forniti dal CFS. Le bobine sono disegnate come su ADL Screen, con il filamento del colore dello slot. L'elenco dei materiali comprende tutti i filamenti della stampante, non solo Creality e Generic; con CFS Custom Filaments la stampante lo aggiorna a ogni accensione e dopo ogni filamento aggiunto o tolto. Si può spostare in una scheda flottante; posizione e stato sono conservati nel browser. Un aggiornamento di Fluidd sostituisce tutta la sua cartella e porta via pannello CFS e logo ADL: se erano installati, la stampante li rimette da sola a ogni accensione e lo script a ogni apertura.
 
 Fare clic su una bobina per modificarne materiale e colore. **REFRESH SLOTS** richiede al firmware di rileggere gli slot e comporta piccoli movimenti del filamento. Modifica e aggiornamento non sono disponibili durante una stampa o una pausa. Il pannello comunica con Moonraker e non richiede il server web Creality.
 
