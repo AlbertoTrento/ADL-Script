@@ -153,7 +153,7 @@ Le altre voci gestiscono l'interfaccia web Creality, i loghi Creality per Fluidd
 
 All'avvio sul ramo `main`, lo script controlla gli aggiornamenti e chiede se applicarli. La procedura usa `git reset --hard` e `git pull`: elimina le modifiche locali ai file tracciati dello script e richiede un nuovo avvio. Da Fluidd/Mainsail la voce del gestore aggiornamenti si chiama `ADL-Script`, con origine AlbertoTrento/ADL-Script (le installazioni con il vecchio nome `CFS-Power-Script` vengono rinominate al primo avvio dello script).
 
-Il changelog arriva a **v1.3.9**; il menu ricava invece la versione dal checkout Git. Per aggiornare le configurazioni copiate usare le voci di riapplicazione disponibili. La correzione M600 descritta nel changelog richiede la reinstallazione del modulo e il riavvio di Klipper.
+Il changelog arriva a **v1.4.1**; il menu mostra la versione ricavata dal checkout Git. Per aggiornare le configurazioni copiate usare le voci di riapplicazione disponibili. La correzione M600 descritta nel changelog richiede la reinstallazione del modulo e il riavvio di Klipper.
 
 `[Remove]` gestisce i singoli moduli; non equivale a un ripristino completo della stampante. `[Backup & Restore]` produce `backup_config.tar.gz` e `backup_database.tar.gz` in `/usr/data/printer_data/config/`; un nuovo archivio sostituisce quello precedente e il ripristino sostituisce la relativa cartella corrente.
 

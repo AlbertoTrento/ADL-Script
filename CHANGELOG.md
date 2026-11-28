@@ -2,6 +2,27 @@
 
 All notable changes to the CFS Power Script. Each release on GitHub carries the entry of its version.
 
+## v1.4.1
+
+### Nuovo
+- **Descrizioni delle macro in italiano** (quelle che Fluidd mostra accanto al nome). Nei file già installati cambiano solo le descrizioni originali: quelle scritte a mano restano. Si vedono dal primo riavvio di Klipper dopo l'apertura dello script.
+- **Pannello CFS di Fluidd: bobine disegnate come su ADL Screen,** con il filamento del colore dello slot; gli slot vuoti mostrano la bobina senza filamento.
+- **Pannello CFS di Fluidd: tutti i filamenti della stampante** nell'elenco dei materiali, non solo Creality e Generic (per esempio Tinmorry). Con CFS Custom Filaments installato la stampante scrive l'elenco a ogni accensione e dopo ogni filamento aggiunto o tolto.
+- **Controllo del firmware all'apertura dello script.** Lo script è fatto per il firmware CFS (2.x, con `box.cfg`): se non lo trova avvisa e chiede se continuare. Il controllo si fa una volta sola per installazione.
+
+### Corretto
+- **Logo ADL di Fluidd:** bordo rosso più acceso e più spesso, si vede anche quando il logo è piccolo.
+- **Filamenti personalizzati:** dopo ogni filamento aggiunto o tolto il database riceve la versione anti-aggiornamento, viene copiato nella copia di avvio e la stampante si riavvia dopo 15 secondi, così lo schermo mostra subito i filamenti nuovi (come CFS Forge). Mai durante la stampa.
+- **Filamenti personalizzati doppi.** Un filamento che la stampante ha già non viene aggiunto una seconda volta, anche se scritto un po' diverso: stessa marca, stesso materiale e stesse parole nel nome, senza contare maiuscole, simboli come ™ e parentesi, la marca o il materiale ripetuti nel nome e la parola «OrcaGen». Il messaggio dice quale c'è già. È la stessa regola del plugin CFS e di Creality Filament Loader.
+- **Pannello CFS e logo ADL spariti dopo un aggiornamento di Fluidd.** L'aggiornamento sostituisce tutta la cartella di Fluidd e il controllo dello script cercava proprio i file appena cancellati, quindi non li rimetteva. Ora l'installazione lascia un segno nella cartella `Helper-Script` e lo script di avvio `S99ADL-Fluidd` rimette pannello e logo a ogni accensione della stampante (anche lo script lo fa a ogni apertura). Chi li ha già persi: `[Customize & PowerScreen] → 7` per il pannello; il logo ADL torna da solo se il tema ADL è quello scelto in Fluidd.
+- **Logo Creality all'avvio.** Quando parte lo schermo l'animazione si ferma e sotto ricompariva il logo fisso Creality. Ora lo script mette al suo posto il logo ADL (l'originale resta salvato nella cartella di backup), così dall'accensione allo schermo si vede sempre ADL. Si applica alla prossima apertura dello script.
+- **Bed Coordinates Fix non riavvia più Klipper durante una stampa.** Le correzioni di `printer.cfg` applicate all'apertura dello script aspettano che la stampante sia ferma e riavviano Klipper solo se il file è cambiato davvero.
+- **Temi e loghi di Fluidd spariti con errore 403.** `config.json`, il logo ADL, il logo Creality e il pannello CFS a volte restavano con permessi che il server web non legge. Ora sono sempre leggibili, anche nelle installazioni già fatte.
+- **KAMP:** ogni installazione aggiungeva un'altra riga `[virtual_pins]` a `printer.cfg`, e la disattivazione del vecchio `START_PRINT` poteva cancellare righe fino alla fine di `gcode_macro.cfg`. Ora `[virtual_pins]` viene aggiunto una volta sola e la modifica tocca solo la macro attiva (anche nelle Power Macros).
+- **Filamenti personalizzati:** prima di riavviare, dopo i 15 secondi, la stampante ricontrolla di essere ferma; se nel frattempo è partita una stampa non si riavvia.
+- **Diagnostica CFS:** il reset USB automatico parte solo a stampante sicuramente ferma (in attesa, stampa finita, annullata o in errore).
+- **Git Backup:** il riavvio del servizio lasciava attivi due backup insieme. Ora il vecchio si ferma davvero; il servizio già installato viene aggiornato e riavviato all'apertura dello script.
+
 ## v1.4.0
 
 Prima versione di **ADL Script**, la versione di AlbertoTrento del CFS Power Script.
@@ -13,24 +34,10 @@ Prima versione di **ADL Script**, la versione di AlbertoTrento del CFS Power Scr
 - **Pannello CFS di Fluidd in italiano e in inglese,** compresa la finestra Diagnostica CFS: segue la lingua scelta in Fluidd.
 - **Bobina esterna:** con il CFS escluso, all'avvio stampa il filamento infilato a mano viene portato all'ugello e spurgato con i comandi del firmware CFS; a fine stampa niente `BOX_END`.
 - **Numero di versione nel menu** con le modifiche dopo l'ultima versione (`v1.4.0-1`, `v1.4.0-2`...).
-- **Descrizioni delle macro in italiano** (quelle che Fluidd mostra accanto al nome). Nei file già installati cambiano solo le descrizioni originali: quelle scritte a mano restano. Si vedono dal primo riavvio di Klipper dopo l'apertura dello script.
-- **Pannello CFS di Fluidd: bobine disegnate come su ADL Screen,** con il filamento del colore dello slot; gli slot vuoti mostrano la bobina senza filamento.
-- **Pannello CFS di Fluidd: tutti i filamenti della stampante** nell'elenco dei materiali, non solo Creality e Generic (per esempio Tinmorry). Con CFS Custom Filaments installato la stampante scrive l'elenco a ogni accensione e dopo ogni filamento aggiunto o tolto.
-- **Controllo del firmware all'apertura dello script.** Lo script è fatto per il firmware CFS (2.x, con `box.cfg`): se non lo trova avvisa e chiede se continuare. Il controllo si fa una volta sola per installazione.
 
 ### Corretto
-- **Filamenti personalizzati:** dopo ogni filamento aggiunto o tolto il database riceve la versione anti-aggiornamento, viene copiato nella copia di avvio e la stampante si riavvia dopo 15 secondi, così lo schermo mostra subito i filamenti nuovi (come CFS Forge). Mai durante la stampa.
 - **KAMP:** pulizia ugello con le temperature di stampa, senza aspettare che il piatto si raffreddi; dopo il caricamento del CFS l'ugello torna alla temperatura di stampa prima dello spurgo.
-- **Filamenti personalizzati doppi.** Un filamento che la stampante ha già non viene aggiunto una seconda volta, anche se scritto un po' diverso: stessa marca, stesso materiale e stesse parole nel nome, senza contare maiuscole, simboli come ™ e parentesi, la marca o il materiale ripetuti nel nome e la parola «OrcaGen». Il messaggio dice quale c'è già. È la stessa regola del plugin CFS e di Creality Filament Loader.
-- **Pannello CFS e logo ADL spariti dopo un aggiornamento di Fluidd.** L'aggiornamento sostituisce tutta la cartella di Fluidd e il controllo dello script cercava proprio i file appena cancellati, quindi non li rimetteva. Ora l'installazione lascia un segno nella cartella `Helper-Script` e lo script di avvio `S99ADL-Fluidd` rimette pannello e logo a ogni accensione della stampante (anche lo script lo fa a ogni apertura). Chi li ha già persi: `[Customize & PowerScreen] → 7` per il pannello; il logo ADL torna da solo se il tema ADL è quello scelto in Fluidd.
 - **Pannello CFS di Fluidd:** riconosce gli id materiale a 6 cifre con l'1 davanti (`106003` invece di `06003`).
-- **Logo Creality all'avvio.** Quando parte lo schermo l'animazione si ferma e sotto ricompariva il logo fisso Creality. Ora lo script mette al suo posto il logo ADL (l'originale resta salvato nella cartella di backup), così dall'accensione allo schermo si vede sempre ADL. Si applica alla prossima apertura dello script.
-- **Bed Coordinates Fix non riavvia più Klipper durante una stampa.** Le correzioni di `printer.cfg` applicate all'apertura dello script aspettano che la stampante sia ferma e riavviano Klipper solo se il file è cambiato davvero.
-- **Temi e loghi di Fluidd spariti con errore 403.** `config.json`, il logo ADL, il logo Creality e il pannello CFS a volte restavano con permessi che il server web non legge. Ora sono sempre leggibili, anche nelle installazioni già fatte.
-- **KAMP:** ogni installazione aggiungeva un'altra riga `[virtual_pins]` a `printer.cfg`, e la disattivazione del vecchio `START_PRINT` poteva cancellare righe fino alla fine di `gcode_macro.cfg`. Ora `[virtual_pins]` viene aggiunto una volta sola e la modifica tocca solo la macro attiva (anche nelle Power Macros).
-- **Filamenti personalizzati:** prima di riavviare, dopo i 15 secondi, la stampante ricontrolla di essere ferma; se nel frattempo è partita una stampa non si riavvia.
-- **Diagnostica CFS:** il reset USB automatico parte solo a stampante sicuramente ferma (in attesa, stampa finita, annullata o in errore).
-- **Git Backup:** il riavvio del servizio lasciava attivi due backup insieme. Ora il vecchio si ferma davvero; il servizio già installato viene aggiornato e riavviato all'apertura dello script.
 
 ## v1.3.9
 
