@@ -316,8 +316,10 @@
 
     if (hasMaterial) {
       slot.kind = "defined";
-      slot.id = mat;
-      var entry = MATERIALS[mat] || (/^1[0-9]{5}$/.test(mat) ? MATERIALS[mat.slice(1)] : undefined);
+      // Il firmware a volte mette un 1 davanti al codice (106003 invece di 06003): si usa il codice dell'elenco,
+      // cosi' anche la finestra di modifica si apre sul materiale giusto e non su Generic PLA.
+      slot.id = !MATERIALS[mat] && /^1[0-9]{5}$/.test(mat) && MATERIALS[mat.slice(1)] ? mat.slice(1) : mat;
+      var entry = MATERIALS[slot.id];
       if (entry) {
         slot.title = entry[2] || entry[1];
         // "Generic PLA" only repeats the type: show the name for the branded materials.

@@ -2,6 +2,11 @@
 
 All notable changes to the CFS Power Script. Each release on GitHub carries the entry of its version.
 
+## v1.4.2
+
+### Corretto
+- **Pannello CFS di Fluidd: la modifica della bobina si apriva su Generic PLA.** Quando il firmware manda il codice del materiale con l'1 davanti (`106003` invece di `06003`), il riquadro mostrava il filamento giusto ma la finestra di modifica non lo trovava e proponeva Generic PLA: salvando senza accorgersene la bobina diventava Generic PLA. Ora la finestra si apre sul filamento della bobina. Arriva sulla stampante con l'aggiornamento di ADL-Script e la successiva accensione, o aprendo lo script.
+
 ## v1.4.1
 
 ### Nuovo
