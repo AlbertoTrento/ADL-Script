@@ -1,27 +1,64 @@
 #!/bin/sh
-# ADL Script: un aggiornamento di Fluidd sostituisce tutta la sua cartella e porta via il pannello CFS
-# e il logo ADL. A ogni avvio della stampante li rimette, se erano installati.
+# Ripristina pannello CFS e logo ADL anche se Fluidd viene aggiornato dopo l'avvio.
+# Il controllo gira in background e non attende Klipper o la rete.
+PID_FILE=/var/run/adl-fluidd-restore.pid
+
+running() {
+  [ -f "$PID_FILE" ] || return 1
+  pid=$(cat "$PID_FILE")
+  case "$pid" in ''|*[!0-9]*) return 1;; esac
+  kill -0 "$pid" 2>/dev/null && grep -q 'S99ADL-Fluidd' "/proc/$pid/cmdline" 2>/dev/null
+}
 
 restore_fluidd() {
   HELPER_SCRIPT_FOLDER=/usr/data/helper-script
   [ -d "$HELPER_SCRIPT_FOLDER/scripts" ] || return 0
-  for script in "$HELPER_SCRIPT_FOLDER/scripts/"*.sh; do . "$script"; done
+  for script in paths fluidd_cfs_panel power_script_theme migrations; do
+    . "$HELPER_SCRIPT_FOLDER/scripts/$script.sh"
+  done
   set +e
   set_paths
-  restore_fluidd_files
-  migrate_fluidd_cfs_panel
+  previous=""
+  while :; do
+    if [ -f "$FLUIDD_FOLDER/index.html" ]; then
+      current=$(cksum "$FLUIDD_FOLDER/index.html")
+      # Aspetta che la pagina sia stabile tra due controlli, senza scrivere durante l'estrazione.
+      if [ "$current" = "$previous" ]; then
+        if { [ -f "$FLUIDD_CFS_PANEL_MARK" ] &&
+             { [ ! -f "$FLUIDD_CFS_PANEL_FILE" ] || ! grep -q 'POWER_CFS_PANEL_START' "$FLUIDD_FOLDER/index.html"; }; } ||
+           { [ -f "$FLUIDD_THEME_MARK" ] && [ ! -f "$FLUIDD_THEME_LOGO_FILE" ]; }; then
+          restore_fluidd_files
+          migrate_fluidd_cfs_panel
+        fi
+      fi
+      previous=$(cksum "$FLUIDD_FOLDER/index.html")
+    else
+      previous=""
+    fi
+    sleep 15
+  done
 }
 
 case "$1" in
   start)
-    ( restore_fluidd ) > /dev/null 2>&1 &
+    running && exit 0
+    "$0" watch > /tmp/adl-fluidd-restore.log 2>&1 &
+    echo $! > "$PID_FILE"
     ;;
-  stop|restart)
+  watch)
+    restore_fluidd
+    ;;
+  stop)
+    running && kill "$pid"
+    rm -f "$PID_FILE"
+    ;;
+  restart)
+    "$0" stop
+    "$0" start
     ;;
   *)
     echo "Usage: $0 {start|stop|restart}"
     exit 1
     ;;
 esac
-
 exit 0

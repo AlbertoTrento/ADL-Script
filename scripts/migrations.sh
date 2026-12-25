@@ -239,8 +239,18 @@ function migrate_fluidd_power_theme(){
 # Lo script di avvio che rimette pannello CFS e logo ADL dopo un aggiornamento di Fluidd.
 function install_fluidd_restore_service(){
   [ -f "$FLUIDD_RESTORE_SERVICE_URL" ] || return 0
-  cmp -s "$FLUIDD_RESTORE_SERVICE_URL" "$FLUIDD_RESTORE_SERVICE" || cp "$FLUIDD_RESTORE_SERVICE_URL" "$FLUIDD_RESTORE_SERVICE"
+  local changed=0
+  if ! cmp -s "$FLUIDD_RESTORE_SERVICE_URL" "$FLUIDD_RESTORE_SERVICE"; then
+    cp "$FLUIDD_RESTORE_SERVICE_URL" "$FLUIDD_RESTORE_SERVICE" || return 1
+    changed=1
+  fi
   chmod 755 "$FLUIDD_RESTORE_SERVICE"
+  # Attiva subito il controllo: l'aggiornamento di Fluidd puo' avvenire senza riavviare la stampante.
+  if [ "$changed" = 1 ]; then
+    "$FLUIDD_RESTORE_SERVICE" restart
+  else
+    "$FLUIDD_RESTORE_SERVICE" start
+  fi
 }
 
 # Un aggiornamento di Fluidd sostituisce tutta la sua cartella: il pannello CFS e il logo ADL
