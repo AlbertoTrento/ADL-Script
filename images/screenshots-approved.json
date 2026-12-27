@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "approved_at": 1794065087,
+  "approved_at": 1798374512689,
   "order": [
     "01.png"
   ],
   "cover": "images/cover.png",
   "hashes": {
-    "images/cover.png": "5eca4cccb7dca7e96dfec6288c1a6ac67c71b19630fe18e98b494cb26024c835",
-    "images/screenshots/01.png": "5eca4cccb7dca7e96dfec6288c1a6ac67c71b19630fe18e98b494cb26024c835"
+    "images/cover.png": "d0a3a69cf9e79b978a73f9fb9d1f9e9a8628146c3346998910792a26ff8d298f",
+    "images/screenshots/01.png": "d0a3a69cf9e79b978a73f9fb9d1f9e9a8628146c3346998910792a26ff8d298f"
   }
 }

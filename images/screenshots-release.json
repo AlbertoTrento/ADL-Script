@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "version": "",
+  "source_commit": "941e669bc407de1d04e7eef0eb8f8db192646abb",
+  "source_fingerprint": "724aec2d1a8282944eb74ea8cf49881f265b2943e9cca523b3a185051bf2b49f",
+  "captured_at": 1798374512689,
+  "binary_sha256": null,
+  "capture_context": {
+    "adapter": "k1c-script",
+    "installed_source_commit": "941e669bc407de1d04e7eef0eb8f8db192646abb",
+    "output_sha256": "2df924f3bf7dc432ce2ead9cda0ce3865e9f4a5b2e70eca643e5ff17071ce0a8"
+  },
+  "hashes": {
+    "images/cover.png": "d0a3a69cf9e79b978a73f9fb9d1f9e9a8628146c3346998910792a26ff8d298f",
+    "images/screenshots/01.png": "d0a3a69cf9e79b978a73f9fb9d1f9e9a8628146c3346998910792a26ff8d298f"
+  }
+}

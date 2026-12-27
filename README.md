@@ -170,16 +170,7 @@ Le operazioni di manutenzione si eseguono a stampante inattiva. Il reset di fabb
 
 ## Schermate
 
-| Riferimento | Percorso conservato |
-|---|---|
-| Animazione di avvio | [docs/images/boot-animation.gif](docs/images/boot-animation.gif) |
-| Dashboard Fluidd durante una stampa | [docs/screenshots/fluidd-dashboard.png](docs/screenshots/fluidd-dashboard.png) |
-| Copertina indicata nel manifesto | [images/cover.png](images/cover.png) |
-| Schermata indicata nel manifesto | [images/screenshots/01.png](images/screenshots/01.png) |
-
-<p align="center">
-  <img src="docs/screenshots/fluidd-dashboard.png" alt="La dashboard di Fluidd sulla K1C durante una stampa" />
-</p>
+![Schermata 1](images/screenshots/01.png)
 
 ## Crediti e licenza
 
